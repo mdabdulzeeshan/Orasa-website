@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Orasa Specialty Coffee &amp; Bake House | Kharmanghat, Hyderabad</title>
+<meta name="description" content="Orasa Specialty Coffee & Bake House, a 100% vegetarian café in Kharmanghat, Hyderabad." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Archivo:wght@500;600;700&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --u:1px;
+  --hs:900;
+  --bg:#E8C9A0;
+  --ink:#3D2412;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{
+  overflow:hidden;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"Archivo",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+button{font-family:inherit}
+
+/* ================= HERO ================= */
+.hero{position:fixed;inset:0;overflow:hidden;opacity:0;transition:opacity .6s ease}
+.hero.ready{opacity:1}
+
+.waves{
+  position:absolute;inset:0;opacity:.5;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='28' viewBox='0 0 120 28'%3E%3Cpath d='M0 14 C 15 4, 30 4, 45 14 S 75 24, 90 14 S 112 6, 120 14' fill='none' stroke='rgba(30,20,50,0.16)' stroke-width='1.1'/%3E%3C/svg%3E");
+  background-size:calc(120*var(--u)) calc(28*var(--u));
+}
+
+.stage{
+  position:absolute;left:50%;top:50%;
+  width:calc(1440*var(--u));height:calc(900*var(--u));
+  transform:translate(-50%,-50%);
+}
+body.portrait .stage{width:calc(390*var(--u));height:calc(var(--hs)*var(--u))}
+
+.ring-shadow,.ring{position:absolute;left:0;top:0;border-radius:50%;background-repeat:no-repeat;pointer-events:none}
+.ring-shadow{z-index:1}
+.ring{z-index:2;will-change:transform}
+
+.title{
+  position:absolute;margin:0;left:calc(190*var(--u));top:0;z-index:3;
+  font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:100px;
+  line-height:1;letter-spacing:-.01em;white-space:nowrap;color:var(--ink);
+}
+.title span{display:inline-block}
+
+.coupe-shadow{
+  position:absolute;left:0;top:0;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(25,12,45,.30) 0%,rgba(25,12,45,.14) 48%,transparent 70%);
+}
+.coupe{
+  position:absolute;left:0;top:0;border-radius:50%;object-fit:cover;
+  border:calc(5*var(--u)) solid #D9B873;background:#f4ece0;
+  pointer-events:none;user-select:none;-webkit-user-drag:none;will-change:transform;
+}
+
+.prop{position:absolute;left:0;top:0;pointer-events:none;background-repeat:no-repeat;z-index:6}
+
+.eyebrow{
+  position:absolute;left:calc(158*var(--u));top:0;z-index:6;
+  display:flex;align-items:center;gap:calc(18*var(--u));
+  font-weight:600;font-size:max(9px,calc(15*var(--u)));letter-spacing:.42em;
+  text-transform:uppercase;white-space:nowrap;color:var(--ink);
+}
+.eyebrow::before,.eyebrow::after{content:"";flex:none;width:calc(64*var(--u));height:calc(1.5*var(--u));background:currentColor}
+.eyebrow::after{margin-left:calc(-6*var(--u))}
+
+.flavour{
+  position:absolute;left:calc(190*var(--u));top:0;z-index:6;margin:0;
+  font-weight:700;font-size:max(11px,calc(21*var(--u)));line-height:1.28;
+  letter-spacing:.2em;white-space:nowrap;color:var(--ink);
+}
+
+.buy{
+  position:absolute;left:calc(190*var(--u));top:0;z-index:6;
+  width:calc(156*var(--u));height:calc(50*var(--u));
+  background:transparent;border:calc(2*var(--u)) solid var(--ink);border-radius:calc(8*var(--u));
+  color:var(--ink);font-weight:600;font-size:max(9px,calc(14*var(--u)));letter-spacing:.2em;
+  cursor:pointer;transition:background-color .25s ease;
+}
+.buy:hover{background:var(--ink);color:var(--bg)}
+
+/* Portrait copy */
+body.portrait .eyebrow{left:0;right:0;justify-content:center;gap:calc(12*var(--u));font-size:max(9px,calc(12*var(--u)))}
+body.portrait .eyebrow::before,body.portrait .eyebrow::after{width:calc(40*var(--u))}
+body.portrait .title{left:0;right:0;text-align:center}
+body.portrait .flavour{left:0;right:0;text-align:center;font-size:max(11px,calc(17*var(--u)))}
+body.portrait .buy{left:calc(50% - 70*var(--u));width:calc(140*var(--u));height:calc(46*var(--u));font-size:max(9px,calc(13*var(--u)))}
+
+.vignette{
+  position:absolute;inset:0;pointer-events:none;z-index:10;
+  background:radial-gradient(ellipse 75% 70% at 50% 45%,transparent 55%,rgba(20,10,40,.22) 100%);
+}
+
+/* Nav buttons */
+.nav-btn{
+  position:absolute;top:calc(26*var(--u));z-index:20;
+  width:calc(60*var(--u));height:calc(60*var(--u));
+  display:grid;place-items:center;padding:0;cursor:pointer;
+  background:transparent;color:#fff;
+  border:calc(1.5*var(--u)) solid color-mix(in srgb,#fff 55%,transparent);
+  border-radius:calc(14*var(--u));transition:background .25s ease;
+}
+.nav-btn:hover{background:rgba(255,255,255,.14)}
+.nav-btn svg{width:calc(24*var(--u));height:calc(24*var(--u));fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nav-cart svg{stroke-width:1.7}
+.nav-menu{left:calc(40*var(--u))}
+.nav-cart{right:calc(40*var(--u))}
+body.portrait .nav-btn{top:calc(18*var(--u));width:calc(48*var(--u));height:calc(48*var(--u));border-radius:calc(12*var(--u))}
+body.portrait .nav-btn svg{width:calc(21*var(--u));height:calc(21*var(--u))}
+body.portrait .nav-menu{left:calc(18*var(--u))}
+body.portrait .nav-cart{right:calc(18*var(--u))}
+
+/* ================= INFO DRAWER ================= */
+.scrim{position:fixed;inset:0;z-index:40;background:rgba(20,10,5,.35);opacity:0;pointer-events:none;transition:opacity .4s ease}
+.scrim.open{opacity:1;pointer-events:auto}
+
+.drawer{
+  position:fixed;top:0;right:0;z-index:50;height:100%;width:min(460px,100vw);
+  display:flex;flex-direction:column;background:#FBF7F1;color:#2A1B12;
+  box-shadow:-20px 0 60px rgba(0,0,0,.2);
+  transform:translateX(102%);transition:transform .6s cubic-bezier(.2,.7,.2,1);
+}
+.drawer.open{transform:none}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;padding:22px 26px 14px}
+.drawer-brand{font-weight:700;letter-spacing:.3em;font-size:18px}
+.drawer-brand span{display:block;font-weight:500;letter-spacing:.06em;font-size:12px;opacity:.7;margin-top:4px}
+.drawer-close{width:42px;height:42px;border-radius:12px;border:1px solid rgba(42,27,18,.2);background:#fff;color:inherit;font-size:15px;cursor:pointer}
+.drawer-nav{display:flex;gap:8px;padding:0 26px 14px;overflow-x:auto;border-bottom:1px solid rgba(42,27,18,.1)}
+.drawer-nav button{flex:none;padding:8px 14px;border-radius:999px;border:1px solid rgba(42,27,18,.2);background:transparent;color:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.drawer-nav button:hover{background:#2A1B12;color:#FBF7F1}
+.drawer-body{position:relative;flex:1;overflow-y:auto;scroll-behavior:smooth;padding:4px 26px 40px}
+.block{padding:26px 0;border-bottom:1px solid rgba(42,27,18,.08)}
+.block:last-child{border-bottom:0}
+.kicker{margin:0;font-size:11px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;opacity:.65}
+.block h2{font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:22px;line-height:1.2;margin:8px 0 12px}
+.block p{line-height:1.55;margin:0 0 10px}
+.rating{display:inline-flex;gap:8px;align-items:center;padding:10px 14px;border-radius:12px;background:#fff;box-shadow:0 6px 18px rgba(42,27,18,.08);font-size:14px}
+.stars{color:#E0A526}
+.menu-group h3{font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin:18px 0 4px}
+.dish{display:flex;justify-content:space-between;gap:16px;padding:12px 14px;margin:8px 0;border-radius:14px;background:#fff;box-shadow:0 4px 14px rgba(42,27,18,.06)}
+.dish b{font-weight:700;font-size:15px}
+.dish p{margin:4px 0 0;font-size:13px;opacity:.75}
+.price{font-weight:700;white-space:nowrap;align-self:flex-start}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.gallery figure{margin:0;position:relative;border-radius:16px;overflow:hidden;background:#e9e1d4;transform-style:preserve-3d}
+.gallery figure:first-child{grid-column:span 2}
+.gallery img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.gallery figcaption{position:absolute;left:10px;bottom:10px;padding:5px 10px;border-radius:999px;background:rgba(20,10,5,.6);color:#fff;font-size:12px}
+.info{list-style:none;margin:0;padding:0}
+.info li{padding:12px 0;border-bottom:1px dashed rgba(42,27,18,.15);font-size:14px;line-height:1.5}
+.info b{display:block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:.6;margin-bottom:3px}
+.info a{color:inherit}
+.map{width:100%;height:220px;border:0;border-radius:16px;margin-top:14px}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{display:flex;align-items:center;justify-content:center;padding:14px 12px;border-radius:12px;border:1.5px solid #2A1B12;background:transparent;color:#2A1B12;text-decoration:none;font-weight:600;font-size:13px;letter-spacing:.08em;text-align:center;cursor:pointer}
+.btn.solid{background:#2A1B12;color:#FBF7F1}
+.btn:hover{background:#2A1B12;color:#FBF7F1}
+.btn.solid:hover{opacity:.85}
+.tilt{transition:transform .3s ease;will-change:transform}
+
+@media (prefers-reduced-motion: reduce){
+  .hero,.drawer,.scrim,.nav-btn,.buy{transition:none}
+  .drawer-body{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<main class="hero" id="hero" aria-label="Orasa Specialty Coffee & Bake House">
+  <div class="waves"></div>
+
+  <div class="stage" id="stage">
+    <div class="ring-shadow" id="ringShadow"></div>
+    <div class="ring" id="ring"></div>
+    <h1 class="title" id="title"><span id="titleText">ORASA COFFEE</span></h1>
+    <div class="eyebrow" id="eyebrow">SPECIALTY COFFEE</div>
+    <p class="flavour" id="flavour" aria-live="polite">TAMARIND /<br>MUSHROOMS</p>
+    <button class="buy" id="buy" type="button">BUY NOW</button>
+  </div>
+
+  <div class="vignette"></div>
+
+  <button class="nav-btn nav-menu" id="openMenu" type="button" aria-label="Open menu">
+    <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <button class="nav-btn nav-cart" id="openCart" type="button" aria-label="Order and reserve">
+    <svg viewBox="0 0 24 24"><path d="M3 4h2.2l2.1 10.2a1.6 1.6 0 0 0 1.6 1.3h7.9a1.6 1.6 0 0 0 1.6-1.2L20 8H6.2"/><circle cx="9.5" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/></svg>
+  </button>
+</main>
+
+<!-- Info drawer: opened by the menu / cart buttons -->
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Orasa information" aria-hidden="true">
+  <header class="drawer-head">
+    <div class="drawer-brand">ORASA<span>Specialty Coffee &amp; Bake House</span></div>
+    <button class="drawer-close" id="drawerClose" type="button" aria-label="Close">✕</button>
+  </header>
+  <nav class="drawer-nav" aria-label="Sections">
+    <button type="button" data-go="about">About</button>
+    <button type="button" data-go="menu">Menu</button>
+    <button type="button" data-go="gallery">Gallery</button>
+    <button type="button" data-go="visit">Visit</button>
+    <button type="button" data-go="order">Order</button>
+  </nav>
+  <div class="drawer-body" id="drawerBody">
+    <section class="block" id="about">
+      <p class="kicker">About</p>
+      <h2>Specialty coffee, 100% vegetarian</h2>
+      <p>Orasa Specialty Coffee &amp; Bake House is a 100% vegetarian café serving international cuisine, specialty coffee, cold brews, rich hot chocolates and fresh bakes in a cozy, friendly space.</p>
+      <div class="rating tilt"><span class="stars">★</span><b>4.2</b><span>· 290 Google reviews</span></div>
+    </section>
+
+    <section class="block" id="menu">
+      <p class="kicker">Menu</p>
+      <h2>What we're serving</h2>
+      <div id="menuList"></div>
+    </section>
+
+    <section class="block" id="gallery">
+      <p class="kicker">Gallery</p>
+      <h2>Step inside</h2>
+      <div class="gallery" id="galleryGrid"></div>
+    </section>
+
+    <section class="block" id="visit">
+      <p class="kicker">Visit</p>
+      <h2>Find us</h2>
+      <div id="visitInfo"></div>
+      <iframe class="map" id="mapFrame" title="Orasa location on Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </section>
+
+    <section class="block" id="order">
+      <p class="kicker">Order &amp; reserve</p>
+      <h2>Say hello</h2>
+      <div class="btns" id="orderBtns"></div>
+    </section>
+  </div>
+</aside>
+
+<script>
+(() => {
+  'use strict';
+
+  /* =====================================================================
+     1. YOUR CONTENT (edit here)
+     ===================================================================== */
+  const BRAND = {
+    address: 'Ward No.8, Shakti Nagar, Sy.No. 57/C, Plot No.10 & 11, Hyderabad – Nagarjuna Sagar Rd, Kharmanghat, Hyderabad, Telangana 500070',
+    hours: 'Open · Closes 11 PM',
+    phone: '+919912496460',
+    phoneDisplay: '+91 99124 96460',
+    whatsapp: '919912496460',
+    website: 'https://orasa.in',
+    mapQuery: 'Orasa Specialty Coffee & Bake House, Kharmanghat, Hyderabad',
+    mapUrl: 'https://www.google.com/maps/search/?api=1&query=Orasa+Specialty+Coffee+Bake+House+Kharmanghat+Hyderabad'
+  };
+
+  // Hero carousel: 5 dishes (order = loop order). Bg/ink are the colours of each "flavour".
+  const FLAVOURS = [
+    { name:'TAMARIND /<br>MUSHROOMS', dish:'Wok Tossed Tamarind Mushrooms', bg:'#E8C9A0', ink:'#3D2412', img:'images/tamarind-mushrooms.jpg' },
+    { name:'JALAPEÑO /<br>PIZZA',     dish:'Vegetable Pizza with Jalapeños', bg:'#F0A898', ink:'#4A1A12', img:'images/jalapeno-pizza.jpg' },
+    { name:'SMOOTHIE /<br>BOWL',      dish:'Fruit Smoothie Bowl with Granola', bg:'#B9A6E0', ink:'#2B1F4D', img:'images/smoothie-bowl.jpg' },
+    { name:'HUMMUS /<br>FALAFEL',     dish:'Hummus Falafel & Pita Platter', bg:'#B7CC9A', ink:'#213016', img:'images/hummus-falafel.jpg' },
+    { name:'CHEESY /<br>FRIES',       dish:'Cheesy Fries', bg:'#F2D98A', ink:'#3E2E0C', img:'images/cheesy-fries.jpg' }
+  ];
+
+  // Full menu shown in the drawer. Leave price '' until you confirm it.
+  const MENU = [
+    { cat:'Savoury plates', items:[
+      ['Wok Tossed Tamarind Mushrooms','Crispy mushroom wok tossed in tangy tamarind sauce','₹449'],
+      ['Hummus Falafel & Pita Platter','Hummus, crispy falafel, pita pockets, tabouleh & pickled veggies','₹379'],
+      ['Spicy Mushroom & Cilantro Empanada','Golden flaky pastry with spicy mushrooms and fresh cilantro','₹379'],
+      ['Vegetable Pizza with Jalapeños','','' ],
+      ['Cheesy Fries','','' ]
+    ]},
+    { cat:'Toast & bowls', items:[
+      ['Wild Mushroom & Cheddar on Toast','Sourdough topped with tossed wild mushroom and cheddar','₹449'],
+      ['Fruit Smoothie Bowl with Granola','Berry smoothie topped with banana, apple and granola','' ]
+    ]},
+    { cat:'Coffee', items:[
+      ['Coconut Silk Cold Brew','Smooth cold brew layered with silky coconut. Light, creamy and balanced','' ]
+    ]}
+  ];
+
+  const GALLERY = [
+    { src:'images/exterior-sign.jpg', cap:'Outside, Kharmanghat' },
+    { src:'images/outdoor-tables.jpg', cap:'Outdoor seating' },
+    { src:'images/patio.jpg', cap:'The garden patio' },
+    { src:'images/interior-cafe.jpg', cap:'Inside the café' }
+  ];
+
+  // Reference assets (marble ring + props sheet). Host locally for production.
+  const ASSETS = {
+    ring:  'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261123_061250_28696685-24a2-408e-8365-47c9b892d5cc.png&w=1024&q=90',
+    props: 'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261123_061331_a11a52ac-d35b-4489-afdc-0e3d97464d02.png&w=1024&q=90'
+  };
+
+  /* =====================================================================
+     2. CONSTANTS
+     ===================================================================== */
+  const root = document.documentElement;
+  const body = document.body;
+  const RING = { cx:507.5, cy:502.5, outer:462.5, inner:354 };
+  const BAND = (RING.outer + RING.inner) / 2 / RING.outer;   // 0.8827
+  const STEP = 72;
+  const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const HOLD = REDUCED ? 3000 : 1400;
+  const TURN = REDUCED ? 1 : 500;
+  const EASE = cubicBezier(0.42, 0, 0.58, 1);
+
+  const PROP_SHEET = { w:1024, h:688 };
+  const PROP_BOX = {
+    cone:[100,63,249,276], rasp:[405,214,137,132], blue:[691,130,186,160],
+    spoonL:[127,381,234,211], spoonR:[658,380,233,218]
+  };
+  const PROP_KEYS = Object.keys(PROP_BOX);
+  const PROP_DESKTOP = {
+    cone:[-34,168,190,-14], rasp:[34,340,118,0], blue:[1238,360,168,0],
+    spoonL:[86,760,210,0], spoonR:[1146,760,210,0]
+  };
+
+  /* =====================================================================
+     3. ELEMENTS & STATE
+     ===================================================================== */
+  const $ = id => document.getElementById(id);
+  const hero = $('hero'), stage = $('stage'), ring = $('ring'), ringShadow = $('ringShadow');
+  const titleEl = $('title'), titleText = $('titleText'), eyebrow = $('eyebrow');
+  const flavourEl = $('flavour'), buyBtn = $('buy');
+  const drawer = $('drawer'), scrim = $('scrim'), drawerBody = $('drawerBody');
+
+  const coupes = [], shadows = [], propEls = {};
+  const state = { step:0, p:0, L:null, started:false, phaseStart:0, last:0 };
+
+  /* =====================================================================
+     4. HELPERS
+     ===================================================================== */
+  function cubicBezier(x1, y1, x2, y2){
+    const Cx = 3*x1, Bx = 3*(x2-x1) - Cx, Ax = 1 - Cx - Bx;
+    const Cy = 3*y1, By = 3*(y2-y1) - Cy, Ay = 1 - Cy - By;
+    const sampleX = t => ((Ax*t + Bx)*t + Cx)*t;
+    const sampleY = t => ((Ay*t + By)*t + Cy)*t;
+    const slopeX  = t => (3*Ax*t + 2*Bx)*t + Cx;
+    return x => {
+      if (x <= 0) return 0;
+      if (x >= 1) return 1;
+      let t = x;
+      for (let i = 0; i < 8; i++){
+        const err = sampleX(t) - x;
+        if (Math.abs(err) < 1e-6) break;
+        const d = slopeX(t);
+        if (Math.abs(d) < 1e-6) break;
+        t -= err / d;
+      }
+      if (!(t >= 0 && t <= 1) || Math.abs(sampleX(t) - x) > 1e-5){
+        let lo = 0, hi = 1; t = x;
+        for (let i = 0; i < 50; i++){
+          const v = sampleX(t);
+          if (Math.abs(v - x) < 1e-7) break;
+          if (v < x) lo = t; else hi = t;
+          t = (lo + hi) / 2;
+        }
+      }
+      return sampleY(t);
+    };
+  }
+
+  const hex2rgb = h => { const n = parseInt(h.slice(1), 16); return [(n>>16)&255, (n>>8)&255, n&255]; };
+  const mix = (a, b, t) => {
+    const A = hex2rgb(a), B = hex2rgb(b);
+    return `rgb(${A.map((v,i) => Math.round(v + (B[i]-v)*t)).join(',')})`;
+  };
+  const waLink = text => `https://wa.me/${BRAND.whatsapp}?text=${encodeURIComponent(text)}`;
+  const loadImage = src => new Promise(res => {
+    const img = new Image();
+    if (/^https?:/.test(src)) img.crossOrigin = 'anonymous';
+    img.onload = () => res(img);
+    img.onerror = () => res(null);
+    img.src = src;
+  });
+
+  /* =====================================================================
+     5. BUILD SCENE (once)
+     ===================================================================== */
+  function buildScene(){
+    FLAVOURS.forEach(f => {
+      const sh = document.createElement('div');
+      sh.className = 'coupe-shadow';
+      const img = document.createElement('img');
+      img.className = 'coupe';
+      img.alt = '';
+      img.draggable = false;
+      img.src = f.img;
+      img.onerror = () => { img.style.background = f.bg; };
+      stage.append(sh, img);
+      shadows.push(sh);
+      coupes.push(img);
+    });
+    PROP_KEYS.forEach(k => {
+      const d = document.createElement('div');
+      d.className = 'prop';
+      d.style.backgroundImage = `url("${ASSETS.props}")`;
+      stage.append(d);
+      propEls[k] = d;
+    });
+  }
+
+  /* =====================================================================
+     6. LAYOUT (on load and resize)
+     ===================================================================== */
+  function layout(){
+    const W = innerWidth, H = innerHeight;
+    const portrait = W / H < 0.9;
+    body.classList.toggle('portrait', portrait);
+
+    let u, sh = 900, R, big, small, bowlY, cx, titleTarget, copyTop, titleTop;
+    if (portrait){
+      u = Math.min(W/390, H/760);
+      sh = H / u;
+      R = 222; big = 262; small = 158;
+      const stackH = big + 22 + 138 + 20 + 50;
+      const top = 82, avail = sh - 70 - top;
+      bowlY = top + Math.max(0, (avail - stackH) * 0.45) + big/2;
+      copyTop = bowlY + big/2 + 22;
+      titleTop = copyTop + 158;
+      cx = 195; titleTarget = 350;
+    } else {
+      u = H < 560 ? Math.min(W/1440, H/770) : Math.min(W/1440, H/900);
+      R = 430; big = 470; small = 292; bowlY = 418; cx = 720;
+      titleTarget = 1062; copyTop = 455; titleTop = 632;
+    }
+    const cy = bowlY - R;
+
+    root.style.setProperty('--u', u + 'px');
+    root.style.setProperty('--hs', sh.toFixed(2));
+
+    // Ring: size, marble image crop, radial mask, shadow
+    const D = 2 * R / BAND;
+    const k = D / (2 * RING.outer);
+    const ringX = (cx - D/2) * u, ringY = (cy - D/2) * u;
+    const ri = (D/2) * (RING.inner / RING.outer) * u;
+    const ro = (D/2) * u;
+    const Dpx = D * u + 'px';
+    ring.style.width = ring.style.height = Dpx;
+    ringShadow.style.width = ringShadow.style.height = Dpx;
+    ring.style.backgroundImage = `url("${ASSETS.ring}")`;
+    const bgS = 1024 * k * u;
+    ring.style.backgroundSize = `${bgS}px ${bgS}px`;
+    ring.style.backgroundPosition = `${(D/2 - RING.cx*k)*u}px ${(D/2 - RING.cy*k)*u}px`;
+    const mask = `radial-gradient(circle closest-side, transparent ${ri-1}px, #000 ${ri+0.5}px, #000 ${ro-1.5}px, transparent ${ro}px)`;
+    ring.style.webkitMaskImage = mask;
+    ring.style.maskImage = mask;
+    ringShadow.style.background = `radial-gradient(circle closest-side, transparent ${ri-10*u}px, rgba(25,12,45,.16) ${ri+6*u}px, rgba(25,12,45,.16) ${ro-4*u}px, transparent ${ro+14*u}px)`;
+    ringShadow.style.transform = `translate(${ringX}px, ${ringY + 10*u}px)`;
+
+    // Bowl sizes
+    coupes.forEach(el => { el.style.width = el.style.height = big*u + 'px'; });
+    shadows.forEach(el => { el.style.width = el.style.height = 1.12*big*u + 'px'; });
+
+    // Props
+    const T = Math.max(titleTop, sh - 170);
+    const place = portrait ? {
+      cone:[-50, bowlY+150, 104, -14], rasp:[-26, bowlY+250, 70, 0], blue:[312, bowlY+170, 96, 0],
+      spoonL:[-44, T+62, 150, 0], spoonR:[284, T+62, 150, 0]
+    } : PROP_DESKTOP;
+    PROP_KEYS.forEach(key => {
+      const [x, y, w, rot] = place[key];
+      const box = PROP_BOX[key];
+      const s = w / box[2];
+      const el = propEls[key];
+      el.style.left = x*u + 'px';
+      el.style.top = y*u + 'px';
+      el.style.width = w*u + 'px';
+      el.style.height = box[3]*s*u + 'px';
+      el.style.backgroundSize = `${PROP_SHEET.w*s*u}px ${PROP_SHEET.h*s*u}px`;
+      el.style.backgroundPosition = `${-box[0]*s*u}px ${-box[1]*s*u}px`;
+      el.style.transform = `rotate(${rot}deg)`;
+      el.style.filter = `drop-shadow(0 ${6*u}px ${8*u}px rgba(25,12,45,.22))`;
+    });
+
+    // Copy positions (left/right handled by CSS)
+    const setTop = (el, v) => { el.style.top = `calc(${v} * var(--u))`; };
+    setTop(eyebrow, copyTop);
+    setTop(flavourEl, portrait ? copyTop + 30 : 497);
+    setTop(buyBtn, portrait ? copyTop + 92 : 572);
+    setTop(titleEl, titleTop);
+
+    // Fit title to the target width
+    titleEl.style.fontSize = '100px';
+    const mw = titleText.getBoundingClientRect().width || 1;
+    titleEl.style.fontSize = (100 * titleTarget * u / mw) + 'px';
+
+    state.L = { u, sh, R, big, small, bowlY, cx, cy, ringX, ringY, portrait };
+  }
+
+  /* =====================================================================
+     7. RENDER (one frame at continuous position p)
+     ===================================================================== */
+  function setName(html){
+    if (flavourEl.dataset.name !== html){
+      flavourEl.dataset.name = html;
+      flavourEl.innerHTML = html;
+    }
+  }
+
+  function render(p){
+    const L = state.L;
+    if (!L) return;
+    state.p = p;
+    const { u, R, big, small, cx, cy } = L;
+    const ratio = small / big;
+    const n = FLAVOURS.length;
+
+    // Bowls on the ring
+    for (let i = 0; i < n; i++){
+      let diff = (((i - p) % n) + n) % n;
+      if (diff >= n/2) diff -= n;                  // -2.5 … 2.5
+      const ang = (90 - diff * STEP) * Math.PI / 180;
+      const x = cx + R * Math.cos(ang);
+      const y = cy + R * Math.sin(ang);
+      const ad = Math.abs(diff);
+      const s = ad <= 1 ? 1 + (ratio - 1) * ad : ratio - (ad - 1) * 0.08;
+      const rot = (p - i) * STEP;
+      const z = 4 + Math.round(100 - ad * 20);
+
+      const el = coupes[i];
+      el.style.transform = `translate(${(x - big/2)*u}px, ${(y - big/2)*u}px) scale(${s}) rotate(${rot}deg)`;
+      el.style.zIndex = z;
+
+      const sh = shadows[i];
+      sh.style.transform = `translate(${(x - 1.12*big/2)*u}px, ${(y + 0.05*big*s - 1.12*big/2)*u}px) scale(${s})`;
+      sh.style.zIndex = z - 1;
+    }
+
+    // Ring turns with the bowls
+    ring.style.transform = `translate(${L.ringX}px, ${L.ringY}px) rotate(${p * STEP}deg)`;
+
+    // Colours + flavour name crossfade
+    const step = state.step;
+    const t = Math.min(1, Math.max(0, p - step));
+    const A = FLAVOURS[step], B = FLAVOURS[(step + 1) % n];
+    const bg = mix(A.bg, B.bg, t);
+    body.style.background = bg;
+    root.style.setProperty('--bg', bg);
+    root.style.setProperty('--ink', mix(A.ink, B.ink, t));
+
+    if (t < 0.5){
+      setName(A.name);
+      flavourEl.style.opacity = 1 - 2*t;
+      flavourEl.style.transform = `translateY(${-2*t*8*u}px)`;
+    } else {
+      setName(B.name);
+      flavourEl.style.opacity = 1 - 2*(1 - t);
+      flavourEl.style.transform = `translateY(${2*(1 - t)*8*u}px)`;
+    }
+  }
+
+  /* =====================================================================
+     8. TIMELINE (hold 1.4 s → turn 0.5 s, forever)
+     ===================================================================== */
+  function tick(now){
+    if (!state.started){ state.started = true; state.phaseStart = now; state.last = now; }
+    const gap = now - state.last;
+    if (gap > 250) state.phaseStart += gap;   // background tab: resume from a hold
+    state.last = now;
+
+    const e = now - state.phaseStart;
+    let p;
+    if (e < HOLD){
+      p = state.step;
+    } else if (e < HOLD + TURN){
+      p = state.step + EASE((e - HOLD) / TURN);
+    } else {
+      state.step = (state.step + 1) % FLAVOURS.length;
+      state.phaseStart += HOLD + TURN;
+      p = state.step;
+    }
+    render(p);
+    requestAnimationFrame(tick);
+  }
+
+  /* =====================================================================
+     9. DRAWER (menu, gallery, visit, order)
+     ===================================================================== */
+  function buildDrawer(){
+    $('menuList').innerHTML = MENU.map(g => `
+      <div class="menu-group">
+        <h3>${g.cat}</h3>
+        ${g.items.map(([name, desc, price]) => `
+          <div class="dish tilt">
+            <div><b>${name}</b>${desc ? `<p>${desc}</p>` : ''}</div>
+            ${price ? `<span class="price">${price}</span>` : ''}
+          </div>`).join('')}
+      </div>`).join('');
+
+    $('galleryGrid').innerHTML = GALLERY.map(g => `
+      <figure class="tilt">
+        <img src="${g.src}" alt="${g.cap}" loading="lazy" />
+        <figcaption>${g.cap}</figcaption>
+      </figure>`).join('');
+
+    $('visitInfo').innerHTML = `
+      <ul class="info">
+        <li><b>Address</b>${BRAND.address}</li>
+        <li><b>Hours</b>${BRAND.hours}</li>
+        <li><b>Phone</b><a href="tel:${BRAND.phone}">${BRAND.phoneDisplay}</a></li>
+        <li><b>Website</b><a href="${BRAND.website}" target="_blank" rel="noopener">orasa.in</a></li>
+      </ul>`;
+
+    $('mapFrame').src = `https://www.google.com/maps?q=${encodeURIComponent(BRAND.mapQuery)}&output=embed`;
+
+    $('orderBtns').innerHTML = `
+      <a class="btn solid" href="${waLink('Hi Orasa! I would like to place an order.')}" target="_blank" rel="noopener">Order on WhatsApp</a>
+      <a class="btn" href="${waLink('Hi Orasa! I would like to reserve a table.')}" target="_blank" rel="noopener">Reserve a table</a>
+      <a class="btn" href="tel:${BRAND.phone}">Call us</a>
+      <a class="btn" href="${BRAND.mapUrl}" target="_blank" rel="noopener">Directions</a>`;
+
+    bindTilt(drawer);
+  }
+
+  function bindTilt(scope){
+    scope.querySelectorAll('.tilt').forEach(card => {
+      card.addEventListener('pointermove', e => {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        card.style.transform = `perspective(900px) rotateX(${-y*10}deg) rotateY(${x*12}deg)`;
+      });
+      card.addEventListener('pointerleave', () => { card.style.transform = ''; });
+    });
+  }
+
+  function goTo(id){
+    const el = $(id);
+    if (!el) return;
+    drawerBody.scrollTo({ top: el.offsetTop - 4, behavior: REDUCED ? 'auto' : 'smooth' });
+  }
+
+  function openDrawer(section){
+    drawer.classList.add('open');
+    scrim.classList.add('open');
+    drawer.setAttribute('aria-hidden', 'false');
+    drawerBody.scrollTo({ top: 0 });
+    if (section) setTimeout(() => goTo(section), 350);
+  }
+
+  function closeDrawer(){
+    drawer.classList.remove('open');
+    scrim.classList.remove('open');
+    drawer.setAttribute('aria-hidden', 'true');
+  }
+
+  /* =====================================================================
+     10. EVENTS
+     ===================================================================== */
+  $('openMenu').addEventListener('click', () => openDrawer('about'));
+  $('openCart').addEventListener('click', () => openDrawer('order'));
+  $('drawerClose').addEventListener('click', closeDrawer);
+  scrim.addEventListener('click', closeDrawer);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDrawer(); });
+  document.querySelectorAll('.drawer-nav [data-go]').forEach(btn =>
+    btn.addEventListener('click', () => goTo(btn.dataset.go)));
+
+  buyBtn.addEventListener('click', () => {
+    const dish = FLAVOURS[state.step].dish;
+    window.open(waLink(`Hi Orasa! I would like to order: ${dish}`), '_blank', 'noopener');
+  });
+
+  let resizeRaf = 0;
+  window.addEventListener('resize', () => {
+    cancelAnimationFrame(resizeRaf);
+    resizeRaf = requestAnimationFrame(() => { layout(); render(state.p); });
+  });
+
+  /* =====================================================================
+     11. BOOT (wait for fonts + images, then start)
+     ===================================================================== */
+  async function boot(){
+    const fonts = document.fonts ? [
+      document.fonts.load('400 100px "Dela Gothic One"'),
+      document.fonts.load('600 16px Archivo'),
+      document.fonts.load('700 16px Archivo'),
+      document.fonts.ready
+    ] : [];
+    const loads = Promise.all([
+      ...[ASSETS.ring, ASSETS.props, ...FLAVOURS.map(f => f.img)].map(loadImage),
+      ...fonts
+    ]).catch(() => {});
+
+    await Promise.race([loads, new Promise(r => setTimeout(r, 5000))]);
+
+    buildScene();
+    buildDrawer();
+    layout();
+    render(0);
+    hero.classList.add('ready');
+    requestAnimationFrame(tick);
+  }
+
+  boot();
+})();
+</script>
+</body>
+</html>
